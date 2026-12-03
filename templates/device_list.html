@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block page_title %}Devices | NetPulse{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">NETWORK OPERATIONS</p>
+        <h1>Device inventory</h1>
+        <p class="page-heading__description">Search and filter the devices registered across your locations.</p>
+    </div>
+    <a class="button button--primary" href="{% url 'admin:devices_device_add' %}">Add device <span aria-hidden="true">+</span></a>
+</section>
+
+<section class="filter-panel" aria-label="Filter devices">
+    <form method="get" action="{% url 'device_list' %}" class="filter-form">
+        <div class="filter-field filter-field--search">
+            <label for="device-search">Search inventory</label>
+            <input id="device-search" type="search" name="search" value="{{ search_query }}" placeholder="Name, ID, IP or location">
+        </div>
+        <div class="filter-field">
+            <label for="device-type">Device type</label>
+            <select id="device-type" name="device_type">
+                <option value="">All types</option>
+                {% for value, label in device_types %}
+                <option value="{{ value }}"{% if selected_device_type == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="device-status">Status</label>
+            <select id="device-status" name="status">
+                <option value="">All statuses</option>
+                {% for value, label in statuses %}
+                <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button class="button button--primary" type="submit">Apply filters</button>
+            <a class="button button--quiet" href="{% url 'device_list' %}">Clear</a>
+        </div>
+    </form>
+</section>
+
+<section class="inventory-summary" aria-live="polite">
+    <p><strong>{{ devices|length }}</strong> device{{ devices|length|pluralize }} found</p>
+    {% if search_query or selected_device_type or selected_status %}<span>Filtered results</span>{% endif %}
+</section>
+
+<section class="table-panel" aria-label="Device inventory results">
+    {% if devices %}
+    <div class="table-scroll">
+        <table class="device-table">
+            <thead>
+                <tr>
+                    <th scope="col">Device ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">IP address</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td class="device-id">{{ device.device_id }}</td>
+                    <td class="device-name">{{ device.device_name }}</td>
+                    <td>{{ device.device_type }}</td>
+                    <td class="mono">{{ device.ip_address }}</td>
+                    <td><span class="status-pill status-pill--{{ device.status|lower }}">{{ device.get_status_display }}</span></td>
+                    <td>{{ device.location }}</td>
+                    <td class="date-cell">{{ device.created_at|date:"M j, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-state__mark" aria-hidden="true">0</span>
+        <h2>No devices found</h2>
+        <p>{% if search_query or selected_device_type or selected_status %}Try adjusting or clearing your filters.{% else %}The inventory is empty. Add a device to get started.{% endif %}</p>
+        {% if search_query or selected_device_type or selected_status %}
+        <a class="button button--secondary" href="{% url 'device_list' %}">Clear filters</a>
+        {% else %}
+        <a class="button button--secondary" href="{% url 'admin:devices_device_add' %}">Add a device</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

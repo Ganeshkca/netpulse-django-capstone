@@ -1,0 +1,196 @@
+:root {
+    --np-canvas: #f2f6f3;
+    --np-surface: #ffffff;
+    --np-ink: #173638;
+    --np-header-bg: #173638;
+    --np-header-text: #ffffff;
+    --np-muted: #526766;
+    --np-line: #d7e2dc;
+    --np-accent: #1d6259;
+    --np-accent-hover: #174e48;
+    --np-highlight: #c9efda;
+    --np-online-bg: #d9f3e4;
+    --np-online-ink: #17613b;
+    --np-offline-bg: #ffebe5;
+    --np-offline-ink: #9c3d2c;
+}
+
+html[data-theme="dark"] {
+    --np-canvas: #152524;
+    --np-surface: #203331;
+    --np-ink: #e7f2eb;
+    --np-header-bg: #101d1c;
+    --np-header-text: #e7f2eb;
+    --np-muted: #b6c8c0;
+    --np-line: #3b514c;
+    --np-accent: #77c8aa;
+    --np-accent-hover: #9bd9bf;
+    --np-highlight: #28443a;
+    --np-online-bg: #244b37;
+    --np-online-ink: #a7e5bd;
+    --np-offline-bg: #59382f;
+    --np-offline-ink: #ffc0ad;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] {
+        --np-canvas: #152524;
+        --np-surface: #203331;
+        --np-ink: #e7f2eb;
+        --np-header-bg: #101d1c;
+        --np-header-text: #e7f2eb;
+        --np-muted: #b6c8c0;
+        --np-line: #3b514c;
+        --np-accent: #77c8aa;
+        --np-accent-hover: #9bd9bf;
+        --np-highlight: #28443a;
+        --np-online-bg: #244b37;
+        --np-online-ink: #a7e5bd;
+        --np-offline-bg: #59382f;
+        --np-offline-ink: #ffc0ad;
+    }
+}
+
+body {
+    background: var(--np-canvas);
+    color: var(--np-ink);
+}
+
+#header {
+    background: var(--np-header-bg);
+    color: var(--np-header-text);
+    box-shadow: 0 2px 12px rgb(15 40 37 / 14%);
+}
+
+#branding h1 a,
+#user-tools,
+#user-tools a {
+    color: var(--np-header-text);
+}
+
+#branding h1 {
+    font-weight: 750;
+}
+
+.np-brand-context {
+    color: var(--np-highlight);
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-left: 0.7rem;
+}
+
+#content {
+    color: var(--np-ink);
+}
+
+#content h1,
+#content h2,
+#content h3 {
+    color: var(--np-ink);
+}
+
+.dashboard .module,
+#content-related .module,
+.inline-group,
+#changelist-filter {
+    background: var(--np-surface);
+    border: 1px solid var(--np-line);
+    border-radius: 6px;
+    box-shadow: 0 3px 12px rgb(20 50 43 / 5%);
+    overflow: hidden;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--np-accent);
+    color: #ffffff;
+}
+
+.module table th,
+.module table td,
+.results table th,
+.results table td {
+    padding: 0.7rem 0.85rem;
+}
+
+.results tbody tr:hover,
+.dashboard .module tbody tr:hover {
+    background: var(--np-highlight);
+}
+
+a:link,
+a:visited {
+    color: var(--np-accent);
+}
+
+a:hover {
+    color: var(--np-accent-hover);
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: var(--np-accent);
+    border: 0;
+    border-radius: 4px;
+    color: #ffffff;
+    padding: 0.65rem 1rem;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: var(--np-accent-hover);
+    color: #ffffff;
+}
+
+#content .object-tools a,
+a.addlink {
+    background: var(--np-accent);
+    border-radius: 4px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#content .object-tools a:hover,
+a.addlink:hover {
+    background: var(--np-accent-hover);
+    color: #ffffff;
+}
+
+.np-status {
+    border-radius: 999px;
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 0.2rem 0.65rem;
+}
+
+.np-status--online {
+    background: var(--np-online-bg);
+    color: var(--np-online-ink);
+}
+
+.np-status--offline {
+    background: var(--np-offline-bg);
+    color: var(--np-offline-ink);
+}
+
+@media (max-width: 767px) {
+    .np-brand-context {
+        display: block;
+        font-size: 0.65rem;
+        margin: 0.1rem 0 0;
+    }
+
+    .results table th,
+    .results table td {
+        padding: 0.55rem;
+    }
+}

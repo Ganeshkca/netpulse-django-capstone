@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetPulse Command Results</title>
+    <style>
+        :root { color-scheme: light; --ink: #172a43; --muted: #64748b; --line: #d7e0e9; --paper: #f3f6f9; --ok: #197247; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 38px; background: var(--paper); color: var(--ink); font: 15px/1.5 "Segoe UI", sans-serif; }
+        main { max-width: 1050px; margin: auto; }
+        h1 { margin: 0 0 7px; font-size: 30px; }
+        h2 { margin: 0 0 12px; font-size: 18px; }
+        p { margin: 0 0 12px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+        section { padding: 20px; border: 1px solid var(--line); border-radius: 7px; background: white; }
+        pre { margin: 0; padding: 14px; overflow: hidden; border-radius: 5px; background: #16283f; color: #eef4fa; font: 14px/1.65 ui-monospace, monospace; white-space: pre-wrap; }
+        .pass { color: var(--ok); font-weight: 700; }
+        .note { margin-top: 16px; padding: 14px 17px; border-left: 4px solid #3475c8; background: #e8f1fb; }
+        @media (max-width: 700px) { body { padding: 18px; } .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<main>
+    <h1>NetPulse Verification</h1>
+    <p>Seed command idempotency, system check, and isolated Django tests.</p>
+    <div class="grid">
+        <section>
+            <h2>Fresh Database · First Seed</h2>
+            <pre>$ python manage.py seed_devices
+&gt; Created: 15
+&gt; Existing: 0
+&gt; Current total: 15</pre>
+        </section>
+        <section>
+            <h2>Fresh Database · Second Seed</h2>
+            <pre>$ python manage.py seed_devices
+&gt; Created: 0
+&gt; Existing: 15
+&gt; Current total: 15</pre>
+        </section>
+        <section>
+            <h2>Learner Database · Repeated Runs</h2>
+            <pre>$ python manage.py seed_devices
+&gt; Created: 0
+&gt; Existing: 15
+&gt; Current total: 16
+
+$ python manage.py seed_devices
+&gt; Created: 0
+&gt; Existing: 15
+&gt; Current total: 16</pre>
+        </section>
+        <section>
+            <h2>Project Validation</h2>
+            <pre>$ python manage.py check
+&gt; System check identified no issues.
+
+$ python manage.py test
+&gt; Found 14 test(s).
+&gt; Ran 14 tests
+&gt; OK</pre>
+            <p class="pass">All 14 tests passed; the isolated test database was destroyed.</p>
+        </section>
+        <section>
+            <h2>Migration Verification</h2>
+            <pre>$ python manage.py makemigrations --check --dry-run
+&gt; No changes detected
+
+$ python manage.py showmigrations devices
+&gt; devices
+&gt;  [X] 0001_initial</pre>
+        </section>
+    </div>
+    <p class="note">Fresh dashboard: 15 total · 11 online · 4 offline · 5 locations. Learner database: 16 total because its pre-existing DEMO-001 record is preserved.</p>
+</main>
+</body>
+</html>
